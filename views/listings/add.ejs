@@ -1,0 +1,101 @@
+<%-layout("/layouts/boilerplate")%>
+<div class="row">
+  <div class="col-8 offset-2">
+    <body>
+      <h2>Add new place</h2>
+      <form
+        enctype="multipart/form-data"
+        method="post"
+        action="/listings/save"
+        novalidate
+        class="needs-validation"
+      >
+        <div class="mb-3">
+          <label for="title" class="form-label">Title</label>
+          <input
+            type="text"
+            class="form-control"
+            id="title"
+            name="title"
+            placeholder="Enter place name"
+            required
+          />
+          <div class="valid-feedback">Looks Good!</div>
+          <div class="invalid-feedback">Please enter a title</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea
+            name="description"
+            class="form-control"
+            placeholder="Enter description"
+            id="description"
+          ></textarea>
+        </div>
+        <!-- <div class="mb-3">
+          <label for="image" class="form-label">Image</label>
+          <input
+            type="text"
+            class="form-control"
+            id="image"
+            name="image"
+            placeholder="Enter img url/link"
+          /><br />
+        </div> -->
+        <div class="mb-3">
+          <label for="image" class="form-label">Upload Listing Image</label>
+          <input
+            type="file"
+            class="form-control"
+            id="image"
+            name="image"
+            accept="image/*"
+          /><br />
+        </div>
+        <div class="row">
+          <div class="mb-3 col-md-4">
+            <label for="price" class="form-label">Price</label>
+            <input
+              class="form-control"
+              id="price"
+              name="price"
+              placeholder="12000"
+              required
+            />
+            <div class="valid-feedback">Looks Good!</div>
+            <div class="invalid-feedback">Please enter a Price</div>
+          </div>
+          <div class="mb-3 col-md-8">
+            <label for="country" class="form-label">Country</label>
+            <input
+              type="text"
+              class="form-control"
+              id="country"
+              name="country"
+              placeholder="India"
+              required
+            />
+            <div class="valid-feedback">Looks Good!</div>
+            <div class="invalid-feedback">Please enter Country name</div>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="location" class="form-label"> location</label>
+          <input
+            type="text"
+            class="form-control"
+            id="location"
+            name="location"
+            placeholder="Ambala,Harayana"
+            required
+          />
+          <div class="valid-feedback">Looks Good!</div>
+          <div class="invalid-feedback">Please enter a Location</div>
+        </div>
+
+        <button class="btn btn-dark">Submitt</button>
+      </form>
+    </body>
+  </div>
+</div>

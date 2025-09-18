@@ -1,0 +1,44 @@
+<%-layout("/layouts/boilerplate")%>
+    <div class="row">
+        <div class="col-8 offset-2">
+            <body>
+                <h2>Edit this listing</h2>
+                <form enctype="multipart/form-data" method="post" action="/listings/<%=item.id%>?_method=PUT">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Title</label>
+                        <input type="text" class="form-control" name="title" value="<%=item.title%>"><br>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea name="description" class="form-control"
+                            placeholder="Enter description"><%=item.description%></textarea><br>
+                    </div>
+                    <div class="mb-3">
+                        <img src="<%=OrgImage%>" alt="<%=item.image.filename%>">
+                    </div>
+                    <div class="mb-3">
+                        <label for="image" class="form-label">upload new Image</label>
+                        <input type="file" class="form-control" name="image" accept="image/*"><br>
+                    </div>
+                    <div class="row">
+                        <div class="mb-3 col-md-4">
+                            <label for="price" class="form-label">Price</label>
+                            <input type="number" class="form-control" name="price" value="<%=item.price%>"
+                                placeholder="12000"><br><br>
+                        </div>
+                        <div class="mb-3 col-md-8">
+                            <label for="country" class="form-label">Country</label>
+                            <input type="text" class="form-control" name="country" value="<%=item.country%>"
+                                placeholder="India"><br>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="location" class="form-label"> location</label>
+                        <input type="text" class="form-control" name="location" value="<%=item.location%>"><br>
+                    </div>
+                    <button class="btn btn-dark">Submitt</button>
+                </form>
+            </body>
+        </div>
+    </div>
