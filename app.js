@@ -20,16 +20,30 @@ const listings_route = require("./router/listing_route.js");
 const review_route = require("./router/review_route.js");
 const user_route = require("./router/user_route.js");
 const session=require("express-session")
+const MongoStore = require("connect-mongo")
 const flash= require("connect-flash")
 const passport=require("passport")
 const localStratergy=require("passport-local")
 const User=require("./models/user.js");
 
+const MONGODB_URI = process.env.MONGODB_URI 
 
+const store =MongoStore.create({
+    mongoUrl:MONGODB_URI,
+    crypto:{
+        secret:process.env.APP_SECRET
+    },
+    touchAfter:24*3600
+})
+
+store.on("error",()=>{
+    console.log("ErrOR IN MONGO STORE")
+})
 const sessionotiopns={
+    store,
     saveUninitialized:true, 
     resave:false,
-    secret:"mysectrecode",
+    secret:process.env.APP_SECRET,
     cookie:{
         expires:Date.now() + 7 * 24 * 60 * 60 * 1000,
         maxAge: 7 * 24 * 60 * 60 * 1000,
@@ -44,7 +58,7 @@ app.use(MethodOverride("_method"))
 app.use(express.static(path.join(__dirname, "public")))
 
 app.engine("ejs", ejsMate)
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://jainakshat252003:gWtbYgtlhDx8Plrp@cluster0.yeuqbtz.mongodb.net/';
+
 
 main()
     .then(() => {
@@ -63,7 +77,7 @@ async function main() {
 
 
 app.get("/", (req, res) => {
-    res.send("Root is working!!")
+    res.redirect("/listings")
     console.log(data);
 })
 

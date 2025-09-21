@@ -1,0 +1,115 @@
+body {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-optical-sizing: auto;
+  font-style: normal;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  flex: 1;
+}
+
+.navbar {
+  height: 5rem;
+
+  background-color: white;
+}
+.navbar-brand img {
+  height: 4rem;
+}
+.nav-link {
+  color: #222222 !important;
+}
+.f-info-links a {
+  text-decoration: none;
+  color: #222222;
+}
+.f-info-links {
+  width: 100%;
+}
+.f-info-social-media {
+  width: 100%;
+  gap: 2rem;
+}
+.f-info-social-media i {
+  margin-right: 1rem;
+}
+.f-info-links a:hover {
+  text-decoration: underline;
+}
+.f-info {
+  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0);
+  width: 100%;
+}
+
+/* cards */
+.listing-link {
+  text-decoration: none;
+}
+.listing-card,
+.signup-card {
+  border: none !important;
+  margin-bottom: 2rem;
+}
+
+.signup-card {
+  border-radius: 10px !important;
+  box-shadow: 0px 0px 20px gray;
+}
+.signup-head {
+  font-size: 20px;
+  font-weight: 900;
+  font-family: cursive;
+  margin-top: 10px;
+}
+
+.card-img-top {
+  border-radius: 1rem;
+  width: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 0;
+}
+.listing-card-text {
+  font-weight: 700;
+}
+
+.card-img-overlay {
+  opacity: 0;
+}
+
+.card-img-overlay:hover {
+  opacity: 0.5;
+  background-color: white;
+}
+
+/* showpage */
+.show-img {
+  height: 30vh;
+}
+
+.btns {
+  display: flex;
+}
+
+#map {
+  height: 400px;
+  width: 80vh;
+}
+
+#marker {
+  background-image: url('/map_pointer_2.png');
+  background-size:cover;
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+}
