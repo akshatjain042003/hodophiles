@@ -27,7 +27,6 @@ const localStratergy=require("passport-local")
 const User=require("./models/user.js");
 
 const MONGODB_URI = process.env.MONGODB_URI 
-
 const store =MongoStore.create({
     mongoUrl:MONGODB_URI,
     crypto:{
